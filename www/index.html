@@ -1,0 +1,1614 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Roof Sheet Bundle Photo Counter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            forest: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              950: '#052e16',
+            },
+            gold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              400: '#eab308',
+              500: '#c59b27',
+              600: '#a17c17',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f6f8f7;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .canvas-stage {
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #f1f5f9;
+      touch-action: none;
+    }
+    input[type="range"] {
+      accent-color: #166534;
+    }
+    .mode-btn.active {
+      background-color: #14532d;
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.25);
+    }
+    .pill-btn.active {
+      background-color: #14532d;
+      color: #ffffff;
+      border-color: #14532d;
+    }
+    .toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1 !important;
+      transform: translate(-50%, 0) !important;
+      pointer-events: auto !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- ======================================================================
+       Header
+       ====================================================================== -->
+  <header class="bg-gradient-to-r from-forest-900 via-forest-800 to-forest-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-gold-400/50 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 11h16M4 15h16M4 19h16"/>
+            <path d="M2 5l2-2h16l2 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Roof Sheet Bundle Photo Counter</h1>
+          <p class="text-xs text-forest-100/80">AI Vision • Edge-Scan CV • Manual Tap Verification</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-tips" type="button" class="text-xs font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Counting Tips</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Tips Banner -->
+    <div id="tips-banner" class="hidden bg-forest-950/90 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-forest-50">
+        <div class="flex items-start gap-2">
+          <span class="w-5 h-5 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center shrink-0">1</span>
+          <p><strong class="text-gold-400">Shoot Straight-On:</strong> Hold the camera directly perpendicular to the cut edge of the stacked bundle to avoid perspective distortion.</p>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-5 h-5 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center shrink-0">2</span>
+          <p><strong class="text-gold-400">Even Side Lighting:</strong> Avoid harsh glare on glossy PPGI edges; slight angled light highlights the dark air gaps between sheets.</p>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-5 h-5 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center shrink-0">3</span>
+          <p><strong class="text-gold-400">Fill the Frame:</strong> Zoom in or step closer so the stack edge fills most of the photo, then use Contrast/Sharpen to separate 0.37–0.50mm edges.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Main Content
+       ====================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 mt-5 space-y-6">
+
+    <!-- Top Photo Input Bar -->
+    <section id="drop-zone" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 hover:border-forest-700 transition p-4 shadow-sm">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div class="w-11 h-11 rounded-xl bg-forest-50 border border-forest-100 text-forest-800 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Upload or Capture Bundle Edge Photo</h2>
+            <p class="text-xs text-slate-500">Drag &amp; drop an image here, use your mobile rear camera, or test with a synthetic 35-sheet stack.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full md:w-auto">
+          <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Photo</span>
+            <input id="input-file" type="file" accept="image/*" class="hidden">
+          </label>
+
+          <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Camera</span>
+            <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden">
+          </label>
+
+          <button id="btn-load-sample" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200 text-sm font-semibold transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Load Sample Stack (35)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Canvas (Left) + Controls & Results (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Interactive Canvas & Toolbars -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+          <!-- Mode & Zoom Toolbar -->
+          <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <!-- Interaction Modes -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Canvas Interaction Mode">
+              <button type="button" class="mode-btn active px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" data-mode="scan">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg>
+                <span>Draw Scan Line</span>
+              </button>
+              <button type="button" class="mode-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" data-mode="tap">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Tap to Mark</span>
+              </button>
+              <button type="button" class="mode-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" data-mode="pan">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+                <span>Pan / Drag</span>
+              </button>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+              <button id="btn-zoom-out" type="button" title="Zoom Out" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 font-bold text-lg flex items-center justify-center">−</button>
+              <span id="zoom-label" class="text-xs font-bold text-slate-600 px-1.5 tabular-nums min-w-[46px] text-center">100%</span>
+              <button id="btn-zoom-in" type="button" title="Zoom In" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-700 font-bold text-lg flex items-center justify-center">+</button>
+              <button id="btn-zoom-reset" type="button" title="Reset View" class="px-2 h-8 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-semibold border-l border-slate-200 ml-0.5">Reset</button>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport -->
+          <div id="canvas-container" class="relative w-full h-[360px] sm:h-[460px] canvas-stage overflow-hidden select-none">
+            <canvas id="main-canvas" class="block w-full h-full cursor-crosshair"></canvas>
+
+            <!-- Empty State Overlay -->
+            <div id="canvas-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-100/90 backdrop-blur-[1px]">
+              <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center mb-3 text-forest-800">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <p class="text-base font-bold text-slate-800">No Bundle Photo Loaded</p>
+              <p class="text-xs text-slate-500 mt-1 max-w-xs">Upload a photo of your stacked roof sheets, snap one with your camera, or click <strong>Load Sample Stack</strong> to try it immediately.</p>
+            </div>
+
+            <!-- Mode Instruction Pill -->
+            <div id="mode-hint-pill" class="hidden absolute bottom-3 left-3 bg-slate-900/80 text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-sm pointer-events-none">
+              Drag a straight line across the stacked sheet edges
+            </div>
+          </div>
+
+          <!-- Bottom Marker & Enhancement Bar -->
+          <div class="p-3.5 bg-white border-t border-slate-200 space-y-3">
+            <!-- Marker Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button id="btn-undo-marker" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">Undo</button>
+                <button id="btn-clear-markers" type="button" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">Clear Markers</button>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                <label for="slider-dot-size">Dot Size</label>
+                <input id="slider-dot-size" type="range" min="4" max="16" value="8" class="w-24">
+              </div>
+            </div>
+
+            <!-- Image Enhancement Controls -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-semibold text-slate-600 w-20">Brightness</span>
+                <input id="enh-brightness" type="range" min="50" max="170" value="100" class="flex-1">
+                <span id="enh-brightness-val" class="tabular-nums font-bold text-slate-700 w-9 text-right">100%</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-semibold text-slate-600 w-20">Contrast</span>
+                <input id="enh-contrast" type="range" min="50" max="220" value="100" class="flex-1">
+                <span id="enh-contrast-val" class="tabular-nums font-bold text-slate-700 w-9 text-right">100%</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input id="enh-grayscale" type="checkbox" class="rounded text-forest-800 focus:ring-forest-700 w-4 h-4">
+                    <span>Grayscale</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input id="enh-sharpen" type="checkbox" class="rounded text-forest-800 focus:ring-forest-700 w-4 h-4">
+                    <span>Sharpen Edges</span>
+                  </label>
+                </div>
+                <button id="btn-reset-enh" type="button" class="text-xs font-semibold text-forest-800 hover:underline">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Edge-Scan Line CV Tuning Panel -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                Auto Edge-Scan Line Tuning (Client-Side CV)
+              </h3>
+              <p class="text-xs text-slate-500">Draw a line perpendicular across the stack to auto-detect sheet edges, then fine-tune below.</p>
+            </div>
+            <span id="cv-peak-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-200 tabular-nums">0 detected</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <span>Sensitivity</span>
+                <span id="cv-sens-val" class="tabular-nums text-forest-800">55%</span>
+              </div>
+              <input id="cv-sensitivity" type="range" min="10" max="95" value="55" class="w-full">
+            </div>
+
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <span>Min Spacing</span>
+                <span id="cv-space-val" class="tabular-nums text-forest-800">6 px</span>
+              </div>
+              <input id="cv-spacing" type="range" min="2" max="30" value="6" class="w-full">
+            </div>
+
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+              <span class="text-xs font-semibold text-slate-700 mb-1">Edge Polarity</span>
+              <div class="grid grid-cols-2 gap-1 bg-white p-0.5 rounded-lg border border-slate-200">
+                <button type="button" id="pol-bright" class="pol-btn active text-[11px] font-bold py-1 rounded-md bg-forest-900 text-white transition">Bright Edges</button>
+                <button type="button" id="pol-dark" class="pol-btn text-[11px] font-bold py-1 rounded-md text-slate-600 hover:bg-slate-100 transition">Dark Gaps</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Luminance Sparkline -->
+          <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+            <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1">
+              <span class="font-semibold">Scan-Line Intensity Profile</span>
+              <span class="text-gold-400">Gold dots = detected sheets</span>
+            </div>
+            <canvas id="sparkline-canvas" class="w-full h-16 block rounded"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Active Count, AI Vision, Cross-Check, Save Form -->
+      <div class="lg:col-span-5 space-y-4">
+
+        <!-- Prominent Live Count Card -->
+        <div class="bg-gradient-to-br from-forest-900 to-forest-800 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="active-count-source" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-500/25 text-gold-100 border border-gold-400/40 mb-1.5">Marker Count (CV + Manual)</span>
+              <div class="flex items-baseline gap-2.5">
+                <span id="active-count-display" class="text-5xl font-extrabold tabular-nums tracking-tight">0</span>
+                <span class="text-lg font-semibold text-forest-100">sheets</span>
+              </div>
+            </div>
+            <div class="text-right space-y-1">
+              <div class="text-xs text-forest-100/80">Markers: <strong id="summary-marker-count" class="text-white tabular-nums">0</strong></div>
+              <div class="text-xs text-forest-100/80">AI Vision: <strong id="summary-ai-count" class="text-gold-400 tabular-nums">—</strong></div>
+            </div>
+          </div>
+
+          <!-- Source Switcher -->
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+            <span class="text-forest-100/80 font-medium">Active count source:</span>
+            <div class="flex bg-black/25 p-0.5 rounded-lg">
+              <button id="src-markers" type="button" class="px-2.5 py-1 rounded-md font-bold bg-white text-forest-900 transition">Markers</button>
+              <button id="src-ai" type="button" class="px-2.5 py-1 rounded-md font-bold text-white/80 hover:text-white transition">AI Estimate</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Vision Count Card (Gemini API) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+              AI Vision Count (Gemini)
+            </h3>
+            <span class="text-[11px] font-semibold text-slate-500">Analyzes current view</span>
+          </div>
+
+          <button id="btn-ai-count" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-forest-900 to-forest-700 hover:from-forest-800 hover:to-forest-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition disabled:opacity-50">
+            <svg id="ai-spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+            <span id="ai-btn-text">Count with AI</span>
+          </button>
+
+          <!-- AI Result Box -->
+          <div id="ai-result-box" class="hidden rounded-xl bg-forest-50 border border-forest-200 p-3.5 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-slate-500 font-semibold">AI Estimated Count:</span>
+                <span id="ai-res-count" class="ml-1.5 text-lg font-extrabold text-forest-900 tabular-nums">0</span>
+              </div>
+              <span id="ai-res-confidence" class="px-2 py-0.5 rounded-full font-bold text-[11px] bg-gold-100 text-gold-600 border border-gold-400/40">Medium</span>
+            </div>
+            <p id="ai-res-obs" class="text-slate-700 leading-relaxed"></p>
+            <p id="ai-res-tips" class="text-slate-500 italic"></p>
+          </div>
+
+          <div id="ai-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 font-medium"></div>
+        </div>
+
+        <!-- Stack Height Cross-Check (Sanity Check) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Stack Height Cross-Check</h3>
+            <span class="text-[11px] font-semibold text-gold-600 bg-gold-50 px-2 py-0.5 rounded-full border border-gold-200">Sanity Check</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="cc-height" class="block text-xs font-semibold text-slate-600 mb-1">Bundle Height (mm)</label>
+              <input id="cc-height" type="number" min="0" step="0.5" placeholder="e.g. 18.5" value="18" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums focus:outline-none focus:border-forest-800">
+            </div>
+            <div>
+              <label for="cc-factor" class="block text-xs font-semibold text-slate-600 mb-1">Air-Gap Factor (<span id="cc-factor-val" class="tabular-nums">1.10x</span>)</label>
+              <input id="cc-factor" type="range" min="1.00" max="1.30" step="0.01" value="1.10" class="w-full mt-2">
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 mb-1.5">Sheet Thickness (mm)</span>
+            <div class="flex flex-wrap gap-1.5" id="cc-thick-pills">
+              <button type="button" class="pill-btn px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold" data-val="0.37">0.37</button>
+              <button type="button" class="pill-btn px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold" data-val="0.40">0.40</button>
+              <button type="button" class="pill-btn px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold" data-val="0.45">0.45</button>
+              <button type="button" class="pill-btn active px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold" data-val="0.47">0.47</button>
+              <button type="button" class="pill-btn px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold" data-val="0.50">0.50</button>
+              <input id="cc-thick-custom" type="number" step="0.01" min="0.1" value="0.47" class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold tabular-nums" title="Custom thickness in mm">
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Estimated Range</div>
+              <div id="cc-range-out" class="text-base font-extrabold text-forest-900 tabular-nums">33 – 37 sheets</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-semibold text-slate-500">Midpoint</div>
+              <div id="cc-mid-out" class="text-sm font-bold text-slate-700 tabular-nums">~35 sheets</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save to Bundle Log Form -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Save to Bundle Log</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="log-id" class="block text-xs font-semibold text-slate-600 mb-1">Bundle / Coil ID</label>
+              <input id="log-id" type="text" placeholder="e.g. BDL-104" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-forest-800">
+            </div>
+            <div>
+              <label for="log-thick" class="block text-xs font-semibold text-slate-600 mb-1">Thickness</label>
+              <select id="log-thick" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:border-forest-800">
+                <option value="0.37mm">0.37 mm</option>
+                <option value="0.40mm">0.40 mm</option>
+                <option value="0.45mm">0.45 mm</option>
+                <option value="0.47mm" selected>0.47 mm</option>
+                <option value="0.50mm">0.50 mm</option>
+              </select>
+            </div>
+            <div>
+              <label for="log-color" class="block text-xs font-semibold text-slate-600 mb-1">Color</label>
+              <input id="log-color" type="text" placeholder="e.g. Royal Blue" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-forest-800">
+            </div>
+            <div>
+              <label for="log-notes" class="block text-xs font-semibold text-slate-600 mb-1">Notes</label>
+              <input id="log-notes" type="text" placeholder="Optional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-forest-800">
+            </div>
+          </div>
+          <button id="btn-save-log" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm shadow-sm transition">
+            Save Current Count to Log
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         Bundle Count Log Table & Export
+         ==================================================================== -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Counted Bundle Log</h2>
+          <p class="text-xs text-slate-500">
+            Total Bundles: <strong id="log-tot-bundles" class="text-forest-900 tabular-nums">0</strong> &nbsp;•&nbsp;
+            Total Sheets: <strong id="log-tot-sheets" class="text-forest-900 tabular-nums">0</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-copy-log" type="button" class="px-3.5 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200 text-xs font-bold transition">Copy Summary</button>
+          <button id="btn-export-csv" type="button" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <th class="py-3 px-4 font-bold">#</th>
+              <th class="py-3 px-4 font-bold">Bundle / Coil ID</th>
+              <th class="py-3 px-4 font-bold">Count</th>
+              <th class="py-3 px-4 font-bold">Method</th>
+              <th class="py-3 px-4 font-bold">Thickness</th>
+              <th class="py-3 px-4 font-bold">Color</th>
+              <th class="py-3 px-4 font-bold">Notes</th>
+              <th class="py-3 px-4 font-bold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="8" class="py-8 text-center text-slate-400 text-xs">No bundles logged yet. Count a photo and click "Save Current Count to Log".</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg border border-gold-400/40"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         State
+         ====================================================================== */
+      const state = {
+        img: null,               // HTMLImageElement or HTMLCanvasElement (source image)
+        processedCanvas: null,   // Offscreen canvas with brightness/contrast/grayscale/sharpen applied
+        mode: 'scan',            // 'scan' | 'tap' | 'pan'
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        dotRadius: 8,
+
+        // Markers in image pixel coordinates: [{ x, y, source: 'cv' | 'manual' }]
+        markers: [],
+        history: [],             // Undo stack of marker arrays
+
+        // Scan line in image pixel coordinates
+        scanLine: null,          // { x1, y1, x2, y2 }
+        isDragging: false,
+        dragStart: { x: 0, y: 0 },
+        panStart: { x: 0, y: 0 },
+
+        // CV settings
+        cvSensitivity: 55,
+        cvSpacing: 6,
+        cvPolarity: 'bright',    // 'bright' | 'dark'
+        lastProfile: [],
+        lastPeakIndices: [],
+
+        // Enhancements
+        brightness: 100,
+        contrast: 100,
+        grayscale: false,
+        sharpen: false,
+
+        // Counts
+        aiCount: null,
+        activeSource: 'markers', // 'markers' | 'ai'
+
+        // Bundle Log
+        logs: []
+      };
+
+      /* ======================================================================
+         DOM References
+         ====================================================================== */
+      const canvas = document.getElementById('main-canvas');
+      const ctx = canvas.getContext('2d');
+      const canvasContainer = document.getElementById('canvas-container');
+      const canvasEmpty = document.getElementById('canvas-empty');
+      const modeHintPill = document.getElementById('mode-hint-pill');
+      const zoomLabel = document.getElementById('zoom-label');
+      const sparkCanvas = document.getElementById('sparkline-canvas');
+      const sparkCtx = sparkCanvas.getContext('2d');
+
+      /* ======================================================================
+         Toast Helper
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      /* ======================================================================
+         Collapsible Tips
+         ====================================================================== */
+      document.getElementById('btn-toggle-tips').addEventListener('click', () => {
+        document.getElementById('tips-banner').classList.toggle('hidden');
+      });
+
+      /* ======================================================================
+         Canvas Sizing & Coordinate Transforms
+         ====================================================================== */
+      function resizeCanvas() {
+        const rect = canvasContainer.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        render();
+        drawSparkline();
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function fitImageToView() {
+        if (!state.img) return;
+        const rect = canvasContainer.getBoundingClientRect();
+        const scaleX = (rect.width - 24) / state.img.width;
+        const scaleY = (rect.height - 24) / state.img.height;
+        state.zoom = Math.min(scaleX, scaleY, 1.5);
+        if (state.zoom <= 0) state.zoom = 1;
+        state.panX = (rect.width - state.img.width * state.zoom) / 2;
+        state.panY = (rect.height - state.img.height * state.zoom) / 2;
+        updateZoomLabel();
+        render();
+      }
+
+      function updateZoomLabel() {
+        zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+      }
+
+      function screenToImage(sx, sy) {
+        return {
+          x: (sx - state.panX) / state.zoom,
+          y: (sy - state.panY) / state.zoom
+        };
+      }
+
+      function imageToScreen(ix, iy) {
+        return {
+          x: ix * state.zoom + state.panX,
+          y: iy * state.zoom + state.panY
+        };
+      }
+
+      /* ======================================================================
+         Image Processing (Brightness, Contrast, Grayscale, Sharpen)
+         ====================================================================== */
+      function rebuildProcessedImage() {
+        if (!state.img) return;
+        const w = state.img.width;
+        const h = state.img.height;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+
+        const filterParts = [
+          `brightness(${state.brightness}%)`,
+          `contrast(${state.contrast}%)`
+        ];
+        if (state.grayscale) filterParts.push('grayscale(100%)');
+        octx.filter = filterParts.join(' ');
+        octx.drawImage(state.img, 0, 0, w, h);
+        octx.filter = 'none';
+
+        if (state.sharpen) {
+          // Fast 3x3 unsharp / edge-sharpen convolution
+          const imgData = octx.getImageData(0, 0, w, h);
+          const src = imgData.data;
+          const out = octx.createImageData(w, h);
+          const dst = out.data;
+          // Kernel: [0, -1, 0, -1, 5, -1, 0, -1, 0]
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const i = (y * w + x) * 4;
+              for (let c = 0; c < 3; c++) {
+                const val =
+                  5 * src[i + c] -
+                  src[i - 4 + c] -
+                  src[i + 4 + c] -
+                  src[i - w * 4 + c] -
+                  src[i + w * 4 + c];
+                dst[i + c] = val < 0 ? 0 : val > 255 ? 255 : val;
+              }
+              dst[i + 3] = 255;
+            }
+          }
+          octx.putImageData(out, 0, 0);
+        }
+
+        state.processedCanvas = off;
+        if (state.scanLine) {
+          runEdgeScan();
+        } else {
+          render();
+        }
+      }
+
+      /* ======================================================================
+         Load Photo (File / Camera / Drag-Drop / Sample Stack)
+         ====================================================================== */
+      function loadImageObject(imgObj, label) {
+        state.img = imgObj;
+        state.markers = [];
+        state.history = [];
+        state.scanLine = null;
+        state.lastProfile = [];
+        state.lastPeakIndices = [];
+        state.aiCount = null;
+        document.getElementById('summary-ai-count').textContent = '—';
+        document.getElementById('ai-result-box').classList.add('hidden');
+        document.getElementById('ai-error-box').classList.add('hidden');
+        canvasEmpty.classList.add('hidden');
+        modeHintPill.classList.remove('hidden');
+
+        rebuildProcessedImage();
+        fitImageToView();
+        updateCountUI();
+        drawSparkline();
+        if (label) showToast(label);
+      }
+
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => loadImageObject(img, 'Photo loaded — ready to count');
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('input-file').addEventListener('change', (e) => {
+        if (e.target.files[0]) handleFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('input-camera').addEventListener('change', (e) => {
+        if (e.target.files[0]) handleFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      // Drag and drop
+      const dropZone = document.getElementById('drop-zone');
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-forest-700', 'bg-forest-50/40');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-forest-700', 'bg-forest-50/40');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+
+      // Synthetic 35-Sheet Sample Stack Generator
+      document.getElementById('btn-load-sample').addEventListener('click', () => {
+        const sample = document.createElement('canvas');
+        sample.width = 900;
+        sample.height = 600;
+        const sctx = sample.getContext('2d');
+
+        // Shop-floor background
+        const bgGrad = sctx.createLinearGradient(0, 0, 0, 600);
+        bgGrad.addColorStop(0, '#334155');
+        bgGrad.addColorStop(1, '#1e293b');
+        sctx.fillStyle = bgGrad;
+        sctx.fillRect(0, 0, 900, 600);
+
+        // Wooden pallet / steel skid at bottom
+        sctx.fillStyle = '#785a3c';
+        sctx.fillRect(60, 500, 780, 55);
+        sctx.fillStyle = '#5c432b';
+        sctx.fillRect(60, 535, 780, 20);
+
+        // Draw 35 stacked metal roof sheet cross-sections
+        const sheetCount = 35;
+        const startY = 85;
+        const pitch = 11.4; // pixels per sheet
+        const leftX = 95;
+        const rightX = 805;
+
+        for (let i = 0; i < sheetCount; i++) {
+          const y = startY + i * pitch;
+          // Dark air gap beneath each sheet
+          sctx.fillStyle = '#0f172a';
+          sctx.fillRect(leftX, y + 4.5, rightX - leftX, 6.5);
+
+          // Metallic sheet edge with slight trapezoidal rib undulations
+          sctx.beginPath();
+          sctx.moveTo(leftX, y + 3);
+          const ribWidth = 118;
+          for (let x = leftX; x <= rightX; x += ribWidth) {
+            const rx = Math.min(x + 25, rightX);
+            const rx2 = Math.min(x + 42, rightX);
+            const rx3 = Math.min(x + 76, rightX);
+            const rx4 = Math.min(x + 93, rightX);
+            sctx.lineTo(rx, y + 3);
+            sctx.lineTo(rx2, y - 2.5);
+            sctx.lineTo(rx3, y - 2.5);
+            sctx.lineTo(rx4, y + 3);
+          }
+          sctx.lineTo(rightX, y + 3);
+
+          // Bright metallic edge stroke
+          const shade = 215 + Math.round((Math.sin(i * 1.7) * 18));
+          sctx.strokeStyle = `rgb(${shade}, ${shade + 8}, ${Math.min(255, shade + 18)})`;
+          sctx.lineWidth = 4.2;
+          sctx.stroke();
+
+          // Subtle top specular highlight
+          sctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          sctx.lineWidth = 1.2;
+          sctx.stroke();
+        }
+
+        // Steel strapping band on left & right
+        sctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        sctx.fillRect(190, 75, 16, 430);
+        sctx.fillRect(694, 75, 16, 430);
+
+        // Subtle label
+        sctx.fillStyle = 'rgba(255,255,255,0.65)';
+        sctx.font = '600 13px Inter, sans-serif';
+        sctx.fillText('SAMPLE BUNDLE • 35 SHEETS (0.47mm PPGI)', 95, 52);
+
+        loadImageObject(sample, 'Loaded 35-sheet sample stack! Drag a vertical scan line across the sheets.');
+      });
+
+      /* ======================================================================
+         Mode & Zoom Controls
+         ====================================================================== */
+      const modeHints = {
+        scan: 'Drag a straight line perpendicular across the stacked sheet edges',
+        tap: 'Tap anywhere to add a numbered dot • Tap an existing dot to remove it',
+        pan: 'Drag to pan around the zoomed photo • Scroll to zoom'
+      };
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          modeHintPill.textContent = modeHints[state.mode];
+          canvas.style.cursor = state.mode === 'pan' ? 'grab' : 'crosshair';
+        });
+      });
+
+      function applyZoom(factor, centerX, centerY) {
+        if (!state.img) return;
+        const rect = canvasContainer.getBoundingClientRect();
+        const cx = centerX !== undefined ? centerX : rect.width / 2;
+        const cy = centerY !== undefined ? centerY : rect.height / 2;
+        const oldZoom = state.zoom;
+        const newZoom = Math.max(0.25, Math.min(8, oldZoom * factor));
+        state.panX = cx - (cx - state.panX) * (newZoom / oldZoom);
+        state.panY = cy - (cy - state.panY) * (newZoom / oldZoom);
+        state.zoom = newZoom;
+        updateZoomLabel();
+        render();
+      }
+
+      document.getElementById('btn-zoom-in').addEventListener('click', () => applyZoom(1.25));
+      document.getElementById('btn-zoom-out').addEventListener('click', () => applyZoom(0.8));
+      document.getElementById('btn-zoom-reset').addEventListener('click', fitImageToView);
+
+      canvas.addEventListener('wheel', (e) => {
+        if (!state.img) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        applyZoom(e.deltaY < 0 ? 1.15 : 0.87, cx, cy);
+      }, { passive: false });
+
+      /* ======================================================================
+         Pointer Events (Mouse + Touch unified)
+         ====================================================================== */
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function pushHistory() {
+        state.history.push(state.markers.map((m) => ({ ...m })));
+        if (state.history.length > 30) state.history.shift();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!state.img) return;
+        canvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasCoords(e);
+
+        if (state.mode === 'pan') {
+          state.isDragging = true;
+          state.dragStart = pt;
+          state.panStart = { x: state.panX, y: state.panY };
+          canvas.style.cursor = 'grabbing';
+        } else if (state.mode === 'scan') {
+          state.isDragging = true;
+          const imgPt = screenToImage(pt.x, pt.y);
+          state.scanLine = { x1: imgPt.x, y1: imgPt.y, x2: imgPt.x, y2: imgPt.y };
+          render();
+        } else if (state.mode === 'tap') {
+          const imgPt = screenToImage(pt.x, pt.y);
+          // Check if tapping an existing marker to remove it
+          const hitThreshold = (state.dotRadius + 6) / state.zoom;
+          const hitIdx = state.markers.findIndex((m) => Math.hypot(m.x - imgPt.x, m.y - imgPt.y) <= hitThreshold);
+          pushHistory();
+          if (hitIdx !== -1) {
+            state.markers.splice(hitIdx, 1);
+          } else {
+            state.markers.push({ x: imgPt.x, y: imgPt.y, source: 'manual' });
+          }
+          state.activeSource = 'markers';
+          updateCountUI();
+          render();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.img || !state.isDragging) return;
+        const pt = getCanvasCoords(e);
+
+        if (state.mode === 'pan') {
+          state.panX = state.panStart.x + (pt.x - state.dragStart.x);
+          state.panY = state.panStart.y + (pt.y - state.dragStart.y);
+          render();
+        } else if (state.mode === 'scan' && state.scanLine) {
+          const imgPt = screenToImage(pt.x, pt.y);
+          state.scanLine.x2 = imgPt.x;
+          state.scanLine.y2 = imgPt.y;
+          render();
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        if (state.mode === 'pan') {
+          canvas.style.cursor = 'grab';
+        } else if (state.mode === 'scan' && state.scanLine) {
+          const dist = Math.hypot(state.scanLine.x2 - state.scanLine.x1, state.scanLine.y2 - state.scanLine.y1);
+          if (dist < 10) {
+            state.scanLine = null;
+            render();
+          } else {
+            pushHistory();
+            runEdgeScan();
+            state.activeSource = 'markers';
+            updateCountUI();
+          }
+        }
+      });
+
+      /* ======================================================================
+         Auto Edge-Scan Line (Client-Side CV Peak Detection)
+         ====================================================================== */
+      function runEdgeScan() {
+        if (!state.processedCanvas || !state.scanLine) return;
+        const { x1, y1, x2, y2 } = state.scanLine;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 5) return;
+
+        const w = state.processedCanvas.width;
+        const h = state.processedCanvas.height;
+        const octx = state.processedCanvas.getContext('2d', { willReadFrequently: true });
+        const imgData = octx.getImageData(0, 0, w, h).data;
+
+        // Sample luminance along the line (average 3px perpendicular band to reduce noise)
+        const steps = Math.max(10, Math.floor(len));
+        const ux = dx / len;
+        const uy = dy / len;
+        const px = -uy; // perpendicular unit vector
+        const py = ux;
+
+        const rawProfile = new Float32Array(steps);
+        for (let i = 0; i < steps; i++) {
+          const t = i / (steps - 1);
+          const cx = x1 + dx * t;
+          const cy = y1 + dy * t;
+          let sum = 0;
+          let cnt = 0;
+          for (let off = -1; off <= 1; off++) {
+            const sx = Math.round(cx + px * off);
+            const sy = Math.round(cy + py * off);
+            if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+              const idx = (sy * w + sx) * 4;
+              // Rec. 601 luminance
+              const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+              sum += lum;
+              cnt++;
+            }
+          }
+          rawProfile[i] = cnt > 0 ? sum / cnt : 0;
+        }
+
+        // Light 3-point smoothing
+        const profile = new Float32Array(steps);
+        for (let i = 0; i < steps; i++) {
+          const prev = rawProfile[Math.max(0, i - 1)];
+          const curr = rawProfile[i];
+          const next = rawProfile[Math.min(steps - 1, i + 1)];
+          profile[i] = (prev + 2 * curr + next) / 4;
+        }
+
+        // Invert if detecting Dark Gaps
+        const signal = new Float32Array(steps);
+        let minV = 255, maxV = 0;
+        for (let i = 0; i < steps; i++) {
+          const v = state.cvPolarity === 'dark' ? 255 - profile[i] : profile[i];
+          signal[i] = v;
+          if (v < minV) minV = v;
+          if (v > maxV) maxV = v;
+        }
+
+        const range = Math.max(1, maxV - minV);
+        // Sensitivity: higher sensitivity -> lower prominence threshold
+        const minProminence = ((100 - state.cvSensitivity) / 100) * range * 0.45 + 2;
+        const minDist = Math.max(2, state.cvSpacing);
+
+        // Find local maxima
+        const candidates = [];
+        for (let i = 1; i < steps - 1; i++) {
+          if (signal[i] >= signal[i - 1] && signal[i] > signal[i + 1]) {
+            // Estimate local prominence within ±minDist*2 window
+            const win = Math.max(4, minDist * 2);
+            let leftMin = signal[i];
+            for (let j = Math.max(0, i - win); j < i; j++) {
+              if (signal[j] < leftMin) leftMin = signal[j];
+            }
+            let rightMin = signal[i];
+            for (let j = i + 1; j <= Math.min(steps - 1, i + win); j++) {
+              if (signal[j] < rightMin) rightMin = signal[j];
+            }
+            const prominence = signal[i] - Math.max(leftMin, rightMin);
+            if (prominence >= minProminence) {
+              candidates.push({ idx: i, val: signal[i], prom: prominence });
+            }
+          }
+        }
+
+        // Non-maximum suppression by minDist (keep strongest peaks first)
+        candidates.sort((a, b) => b.val - a.val);
+        const accepted = [];
+        for (const c of candidates) {
+          if (!accepted.some((a) => Math.abs(a.idx - c.idx) < minDist)) {
+            accepted.push(c);
+          }
+        }
+        accepted.sort((a, b) => a.idx - b.idx);
+
+        // Keep any manual markers, replace previous CV markers
+        const manualOnly = state.markers.filter((m) => m.source === 'manual');
+        const cvMarkers = accepted.map((p) => {
+          const t = p.idx / (steps - 1);
+          return {
+            x: x1 + dx * t,
+            y: y1 + dy * t,
+            source: 'cv'
+          };
+        });
+
+        state.markers = [...cvMarkers, ...manualOnly];
+        state.lastProfile = Array.from(signal);
+        state.lastPeakIndices = accepted.map((p) => p.idx);
+
+        document.getElementById('cv-peak-badge').textContent = `${cvMarkers.length} detected`;
+        updateCountUI();
+        render();
+        drawSparkline();
+      }
+
+      function drawSparkline() {
+        const rect = sparkCanvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        sparkCanvas.width = Math.floor(rect.width * dpr);
+        sparkCanvas.height = Math.floor(rect.height * dpr);
+        sparkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        sparkCtx.clearRect(0, 0, w, h);
+
+        if (!state.lastProfile.length) {
+          sparkCtx.fillStyle = '#64748b';
+          sparkCtx.font = '500 11px Inter, sans-serif';
+          sparkCtx.textAlign = 'center';
+          sparkCtx.fillText('Draw a scan line on the photo to see edge intensity peaks', w / 2, h / 2 + 4);
+          return;
+        }
+
+        const data = state.lastProfile;
+        const n = data.length;
+        let minV = 255, maxV = 0;
+        for (let i = 0; i < n; i++) {
+          if (data[i] < minV) minV = data[i];
+          if (data[i] > maxV) maxV = data[i];
+        }
+        const range = Math.max(1, maxV - minV);
+
+        sparkCtx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const x = (i / (n - 1)) * (w - 8) + 4;
+          const y = h - 6 - ((data[i] - minV) / range) * (h - 14);
+          if (i === 0) sparkCtx.moveTo(x, y);
+          else sparkCtx.lineTo(x, y);
+        }
+        sparkCtx.strokeStyle = '#4ade80';
+        sparkCtx.lineWidth = 1.5;
+        sparkCtx.stroke();
+
+        // Draw detected peak dots
+        sparkCtx.fillStyle = '#eab308';
+        for (const idx of state.lastPeakIndices) {
+          const x = (idx / (n - 1)) * (w - 8) + 4;
+          const y = h - 6 - ((data[idx] - minV) / range) * (h - 14);
+          sparkCtx.beginPath();
+          sparkCtx.arc(x, y, 2.8, 0, Math.PI * 2);
+          sparkCtx.fill();
+        }
+      }
+
+      /* ======================================================================
+         Main Canvas Render
+         ====================================================================== */
+      function render() {
+        const rect = canvasContainer.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (!state.processedCanvas) return;
+
+        ctx.save();
+        ctx.translate(state.panX, state.panY);
+        ctx.scale(state.zoom, state.zoom);
+        ctx.drawImage(state.processedCanvas, 0, 0);
+        ctx.restore();
+
+        // Draw Scan Line if present
+        if (state.scanLine) {
+          const p1 = imageToScreen(state.scanLine.x1, state.scanLine.y1);
+          const p2 = imageToScreen(state.scanLine.x2, state.scanLine.y2);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = 'rgba(234, 179, 8, 0.9)';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Endpoints
+          [p1, p2].forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#eab308';
+            ctx.fill();
+            ctx.strokeStyle = '#14532d';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // Draw Numbered Markers
+        const r = state.dotRadius;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 ${Math.max(8, Math.round(r * 1.15))}px Inter, sans-serif`;
+
+        state.markers.forEach((m, idx) => {
+          const sp = imageToScreen(m.x, m.y);
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = m.source === 'manual' ? '#eab308' : '#16a34a';
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.fillStyle = m.source === 'manual' ? '#0f172a' : '#ffffff';
+          ctx.fillText(String(idx + 1), sp.x, sp.y + 0.5);
+        });
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         Marker & Enhancement Event Listeners
+         ====================================================================== */
+      document.getElementById('btn-undo-marker').addEventListener('click', () => {
+        if (state.history.length > 0) {
+          state.markers = state.history.pop();
+          updateCountUI();
+          render();
+        } else {
+          showToast('Nothing to undo');
+        }
+      });
+
+      document.getElementById('btn-clear-markers').addEventListener('click', () => {
+        if (state.markers.length === 0 && !state.scanLine) return;
+        pushHistory();
+        state.markers = [];
+        state.scanLine = null;
+        state.lastProfile = [];
+        state.lastPeakIndices = [];
+        document.getElementById('cv-peak-badge').textContent = '0 detected';
+        updateCountUI();
+        render();
+        drawSparkline();
+        showToast('Markers cleared');
+      });
+
+      document.getElementById('slider-dot-size').addEventListener('input', (e) => {
+        state.dotRadius = parseInt(e.target.value, 10);
+        render();
+      });
+
+      document.getElementById('enh-brightness').addEventListener('input', (e) => {
+        state.brightness = parseInt(e.target.value, 10);
+        document.getElementById('enh-brightness-val').textContent = `${state.brightness}%`;
+        rebuildProcessedImage();
+      });
+
+      document.getElementById('enh-contrast').addEventListener('input', (e) => {
+        state.contrast = parseInt(e.target.value, 10);
+        document.getElementById('enh-contrast-val').textContent = `${state.contrast}%`;
+        rebuildProcessedImage();
+      });
+
+      document.getElementById('enh-grayscale').addEventListener('change', (e) => {
+        state.grayscale = e.target.checked;
+        rebuildProcessedImage();
+      });
+
+      document.getElementById('enh-sharpen').addEventListener('change', (e) => {
+        state.sharpen = e.target.checked;
+        rebuildProcessedImage();
+      });
+
+      document.getElementById('btn-reset-enh').addEventListener('click', () => {
+        state.brightness = 100;
+        state.contrast = 100;
+        state.grayscale = false;
+        state.sharpen = false;
+        document.getElementById('enh-brightness').value = 100;
+        document.getElementById('enh-brightness-val').textContent = '100%';
+        document.getElementById('enh-contrast').value = 100;
+        document.getElementById('enh-contrast-val').textContent = '100%';
+        document.getElementById('enh-grayscale').checked = false;
+        document.getElementById('enh-sharpen').checked = false;
+        rebuildProcessedImage();
+      });
+
+      // CV Sliders
+      document.getElementById('cv-sensitivity').addEventListener('input', (e) => {
+        state.cvSensitivity = parseInt(e.target.value, 10);
+        document.getElementById('cv-sens-val').textContent = `${state.cvSensitivity}%`;
+        runEdgeScan();
+      });
+
+      document.getElementById('cv-spacing').addEventListener('input', (e) => {
+        state.cvSpacing = parseInt(e.target.value, 10);
+        document.getElementById('cv-space-val').textContent = `${state.cvSpacing} px`;
+        runEdgeScan();
+      });
+
+      const polBright = document.getElementById('pol-bright');
+      const polDark = document.getElementById('pol-dark');
+      function setPolarity(pol) {
+        state.cvPolarity = pol;
+        polBright.className = pol === 'bright'
+          ? 'pol-btn active text-[11px] font-bold py-1 rounded-md bg-forest-900 text-white transition'
+          : 'pol-btn text-[11px] font-bold py-1 rounded-md text-slate-600 hover:bg-slate-100 transition';
+        polDark.className = pol === 'dark'
+          ? 'pol-btn active text-[11px] font-bold py-1 rounded-md bg-forest-900 text-white transition'
+          : 'pol-btn text-[11px] font-bold py-1 rounded-md text-slate-600 hover:bg-slate-100 transition';
+        runEdgeScan();
+      }
+      polBright.addEventListener('click', () => setPolarity('bright'));
+      polDark.addEventListener('click', () => setPolarity('dark'));
+
+      /* ======================================================================
+         Active Count UI & Source Switcher
+         ====================================================================== */
+      function getActiveCount() {
+        if (state.activeSource === 'ai' && state.aiCount !== null) {
+          return state.aiCount;
+        }
+        return state.markers.length;
+      }
+
+      function updateCountUI() {
+        const markerCnt = state.markers.length;
+        document.getElementById('summary-marker-count').textContent = markerCnt;
+        document.getElementById('summary-ai-count').textContent = state.aiCount !== null ? state.aiCount : '—';
+
+        const activeVal = getActiveCount();
+        document.getElementById('active-count-display').textContent = activeVal;
+
+        const isAI = state.activeSource === 'ai' && state.aiCount !== null;
+        document.getElementById('active-count-source').textContent = isAI
+          ? 'AI Vision Estimate (Gemini)'
+          : 'Marker Count (CV + Manual)';
+
+        document.getElementById('src-markers').className = !isAI
+          ? 'px-2.5 py-1 rounded-md font-bold bg-white text-forest-900 transition'
+          : 'px-2.5 py-1 rounded-md font-bold text-white/80 hover:text-white transition';
+        document.getElementById('src-ai').className = isAI
+          ? 'px-2.5 py-1 rounded-md font-bold bg-gold-400 text-slate-900 transition'
+          : 'px-2.5 py-1 rounded-md font-bold text-white/80 hover:text-white transition';
+      }
+
+      document.getElementById('src-markers').addEventListener('click', () => {
+        state.activeSource = 'markers';
+        updateCountUI();
+      });
+
+      document.getElementById('src-ai').addEventListener('click', () => {
+        if (state.aiCount === null) {
+          showToast('Run "Count with AI" first');
+          return;
+        }
+        state.activeSource = 'ai';
+        updateCountUI();
+      });
+
+      /* ======================================================================
+         AI Vision Count (Gemini API with Exponential Backoff)
+         ====================================================================== */
+      async function fetchWithBackoff(url, options, maxRetries = 4) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if (attempt === maxRetries || (res.status !== 429 && res.status < 500)) {
+            throw new Error(`API error (${res.status})`);
+          }
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+
+      document.getElementById('btn-ai-count').addEventListener('click', async () => {
+        if (!state.processedCanvas) {
+          showToast('Please upload a photo or load the sample stack first');
+          return;
+        }
+
+        const btn = document.getElementById('btn-ai-count');
+        const spinner = document.getElementById('ai-spinner');
+        const btnText = document.getElementById('ai-btn-text');
+        const errBox = document.getElementById('ai-error-box');
+        const resBox = document.getElementById('ai-result-box');
+
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+        btnText.textContent = 'Analyzing Bundle Photo...';
+        errBox.classList.add('hidden');
+
+        try {
+          // Capture the current visible viewport (without markers) so zoomed-in crops work great
+          const exportCanvas = document.createElement('canvas');
+          const rect = canvasContainer.getBoundingClientRect();
+          const maxDim = 1024;
+          const scale = Math.min(1, maxDim / Math.max(rect.width, rect.height));
+          exportCanvas.width = Math.max(1, Math.round(rect.width * scale));
+          exportCanvas.height = Math.max(1, Math.round(rect.height * scale));
+          const ectx = exportCanvas.getContext('2d');
+          ectx.fillStyle = '#ffffff';
+          ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+          ectx.scale(scale, scale);
+          ectx.translate(state.panX, state.panY);
+          ectx.scale(state.zoom, state.zoom);
+          ectx.drawImage(state.processedCanvas, 0, 0);
+
+          const base64Data = exportCanvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+
+          const prompt = [
+            'You are an industrial steel stockyard inspection assistant.',
+            'Carefully inspect this photo of a stacked bundle of metal roofing sheets (corrugated or trapezoidal profile).',
+            'Count the exact number of individual stacked metal roof sheets visible along the cut edge from top to bottom.',
+            'Return a JSON object with:',
+            '- estimatedCount: integer count of sheets',
+            '- confidence: "High", "Medium", or "Low"',
+            '- observations: concise 1-2 sentence note on edge clarity, shadows, or tightly nested sheets',
+            '- retakeTips: short practical tip if lighting/angle could be improved (or empty string if clear)'
+          ].join(' ');
+
+          const payload = {
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  estimatedCount: { type: 'INTEGER' },
+                  confidence: { type: 'STRING' },
+                  observations: { type: 'STRING' },
+                  retakeTips: { type: 'STRING' }
+                },
+                required: ['estimatedCount', 'confidence', 'observations']
+              }
+            }
+          };
+
+          const apiKey = '';
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+          const response = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) throw new Error('No response returned by AI.');
+
+          const parsed = JSON.parse(rawText);
+          state.aiCount = Math.max(0, parseInt(parsed.estimatedCount, 10) || 0);
+          state.activeSource = 'ai';
+
+          document.getElementById('ai-res-count').textContent = state.aiCount;
+          document.getElementById('ai-res-confidence').textContent = `${parsed.confidence || 'Medium'} Confidence`;
+          document.getElementById('ai-res-obs').textContent = parsed.observations || '';
+          document.getElementById('ai-res-tips').textContent = parsed.retakeTips ? `Tip: ${parsed.retakeTips}` : '';
+          resBox.classList.remove('hidden');
+
+          updateCountUI();
+          showToast(`AI counted ${state.aiCount} sheets`);
+        } catch (err) {
+          errBox.textContent = `Could not complete AI count: ${err.message}. You can still use Auto Edge-Scan Line or Tap to Mark.`;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          spinner.classList.add('hidden');
+          btnText.textContent = 'Count with AI';
+        }
+      });
+
+      /* ======================================================================
+         Stack Height Cross-Check
+         ====================================================================== */
+      const ccHeight = document.getElementById('cc-height');
+      const ccFactor = document.getElementById('cc-factor');
+      const ccCustom = document.getElementById('cc-thick-custom');
+      const ccPills = document.querySelectorAll('#cc-thick-pills .pill-btn');
+
+      function updateCrossCheck() {
+        const h = parseFloat(ccHeight.value) || 0;
+        const t = parseFloat(ccCustom.value) || 0;
+        const f = parseFloat(ccFactor.value) || 1.1;
+        document.getElementById('cc-factor-val').textContent = `${f.toFixed(2)}x`;
+
+        if (h <= 0 || t <= 0) {
+          document.getElementById('cc-range-out').textContent = '—';
+          document.getElementById('cc-mid-out').textContent = '—';
+          return;
+        }
+
+        const mid = h / (t * f);
+        const low = Math.max(1, Math.floor(mid * 0.94));
+        const high = Math.ceil(mid * 1.06);
+        document.getElementById('cc-range-out').textContent = `${low} – ${high} sheets`;
+        document.getElementById('cc-mid-out').textContent = `~${Math.round(mid)} sheets`;
+      }
+
+      ccPills.forEach((p) => {
+        p.addEventListener('click', () => {
+          ccPills.forEach((b) => b.classList.remove('active'));
+          p.classList.add('active');
+          ccCustom.value = p.dataset.val;
+          updateCrossCheck();
+        });
+      });
+
+      ccCustom.addEventListener('input', () => {
+        const v = parseFloat(ccCustom.value);
+        ccPills.forEach((p) => p.classList.toggle('active', parseFloat(p.dataset.val) === v));
+        updateCrossCheck();
+      });
+      ccHeight.addEventListener('input', updateCrossCheck);
+      ccFactor.addEventListener('input', updateCrossCheck);
+
+      /* ======================================================================
+         Bundle Log & Export
+         ====================================================================== */
+      function renderLogTable() {
+        const tbody = document.getElementById('log-tbody');
+        const totBundles = state.logs.length;
+        const totSheets = state.logs.reduce((acc, r) => acc + r.count, 0);
+
+        document.getElementById('log-tot-bundles').textContent = totBundles;
+        document.getElementById('log-tot-sheets').textContent = totSheets.toLocaleString();
+
+        if (totBundles === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">No bundles logged yet. Count a photo and click "Save Current Count to Log".</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = state.logs.map((row, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 text-slate-400 font-semibold tabular-nums">${idx + 1}</td>
+            <td class="py-2.5 px-4 font-bold text-slate-900">${row.bundleId}</td>
+            <td class="py-2.5 px-4 font-extrabold text-forest-900 tabular-nums">${row.count}</td>
+            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${row.method === 'AI Vision' ? 'bg-gold-100 text-gold-600' : 'bg-forest-50 text-forest-800'}">${row.method}</span></td>
+            <td class="py-2.5 px-4 text-slate-700">${row.thickness}</td>
+            <td class="py-2.5 px-4 text-slate-700">${row.color || '—'}</td>
+            <td class="py-2.5 px-4 text-slate-500">${row.notes || '—'}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button type="button" data-del="${row.id}" class="text-red-600 hover:text-red-800 font-bold text-xs px-2 py-1 rounded hover:bg-red-50">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.del);
+            state.logs = state.logs.filter((r) => r.id !== id);
+            renderLogTable();
+          });
+        });
+      }
+
+      document.getElementById('btn-save-log').addEventListener('click', () => {
+        const count = getActiveCount();
+        if (count <= 0) {
+          showToast('Count is 0 — mark sheets or run AI Vision first');
+          return;
+        }
+        const bundleId = document.getElementById('log-id').value.trim() || `BDL-${String(state.logs.length + 1).padStart(3, '0')}`;
+        const thickness = document.getElementById('log-thick').value;
+        const color = document.getElementById('log-color').value.trim();
+        const notes = document.getElementById('log-notes').value.trim();
+        const method = (state.activeSource === 'ai' && state.aiCount !== null) ? 'AI Vision' : 'Markers';
+
+        state.logs.push({
+          id: Date.now(),
+          bundleId,
+          count,
+          method,
+          thickness,
+          color,
+          notes
+        });
+
+        document.getElementById('log-id').value = '';
+        document.getElementById('log-notes').value = '';
+        renderLogTable();
+        showToast(`Saved ${bundleId} (${count} sheets) to log`);
+      });
+
+      document.getElementById('btn-copy-log').addEventListener('click', () => {
+        if (state.logs.length === 0) {
+          showToast('Bundle log is empty');
+          return;
+        }
+        const totSheets = state.logs.reduce((acc, r) => acc + r.count, 0);
+        const lines = [
+          'ROOF SHEET BUNDLE COUNT LOG',
+          '----------------------------------------',
+          ...state.logs.map((r, i) => `${i + 1}. ${r.bundleId} | ${r.count} sheets (${r.method}) | ${r.thickness} | ${r.color || '-'}${r.notes ? ' | ' + r.notes : ''}`),
+          '----------------------------------------',
+          `TOTAL BUNDLES: ${state.logs.length} | TOTAL SHEETS: ${totSheets}`
+        ];
+        const ta = document.createElement('textarea');
+        ta.value = lines.join('\n');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Bundle log copied to clipboard');
+        } catch (err) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        if (state.logs.length === 0) {
+          showToast('Bundle log is empty');
+          return;
+        }
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = [
+          ['#', 'Bundle/Coil ID', 'Count', 'Method', 'Thickness', 'Color', 'Notes'],
+          ...state.logs.map((r, i) => [i + 1, r.bundleId, r.count, r.method, r.thickness, r.color, r.notes])
+        ];
+        const csv = rows.map((r) => r.map(esc).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'roof-sheet-bundle-log.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV exported');
+      });
+
+      /* ======================================================================
+         Init
+         ====================================================================== */
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        updateCrossCheck();
+        updateCountUI();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
