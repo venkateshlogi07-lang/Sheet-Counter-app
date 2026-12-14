@@ -1,0 +1,14 @@
+{
+  "appId": "com.stockyard.sheetcounter",
+  "appName": "Sheet Counter Pro",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    }
+  }
+}
